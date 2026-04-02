@@ -4,8 +4,9 @@ import { useState, useMemo } from 'react'
 import { Transaction } from '@/types'
 import { useRoleStore } from '@/store/useRoleStore'
 import TransactionRow from './TransactionRow'
+import TransactionCard from './TransactionCard'
 import EmptyState from '@/components/common/EmptyState'
-import { ChevronUp, ChevronDown } from 'lucide-react'
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 
 type SortField = 'date' | 'description' | 'category' | 'type' | 'amount' | 'userId'
 type SortDir = 'asc' | 'desc'
@@ -16,6 +17,8 @@ interface TransactionTableProps {
   onDelete?: (id: string) => void
 }
 
+const ITEMS_PER_PAGE = 15
+
 export default function TransactionTable({
   transactions,
   onEdit,
@@ -25,6 +28,7 @@ export default function TransactionTable({
   const isAdmin = role === 'admin'
   const [sortField, setSortField] = useState<SortField>('date')
   const [sortDir, setSortDir] = useState<SortDir>('desc')
+  const [currentPage, setCurrentPage] = useState(1)
 
   const handleSort = (field: SortField) => {
     if (sortField === field) {
@@ -46,6 +50,13 @@ export default function TransactionTable({
       return ((aVal as number) - (bVal as number)) * mul
     })
   }, [transactions, sortField, sortDir])
+
+  const paginated = useMemo(() => {
+    const start = (currentPage - 1) * ITEMS_PER_PAGE
+    return sorted.slice(start, start + ITEMS_PER_PAGE)
+  }, [sorted, currentPage])
+
+  const totalPages = Math.ceil(transactions.length / ITEMS_PER_PAGE)
 
   if (transactions.length === 0) {
     return <EmptyState />
@@ -70,42 +81,85 @@ export default function TransactionTable({
   }
 
   return (
-    <div className="rounded-2xl overflow-hidden border bg-brand-card border-brand transition-colors duration-300">
-      <div className="overflow-x-auto">
-        <table className="w-full">
-          <thead>
-            <tr className="bg-gray-50/80 dark:bg-gray-800/20 border-b border-brand transition-colors">
-              {headers.map((h) => (
-                <th
-                  key={h.field}
-                  onClick={() => handleSort(h.field)}
-                  className={`py-4 px-6 text-left text-[10px] font-bold uppercase tracking-widest cursor-pointer transition-colors select-none text-brand-muted hover:text-primary ${h.field === 'amount' ? 'text-right' : ''
-                    } ${sortField === h.field ? 'text-primary' : ''}`}
-                >
-                  <div className="flex items-center gap-1">
-                    {h.label}
-                    <SortIcon field={h.field} />
-                  </div>
-                </th>
+    <div className="flex flex-col lg:h-[calc(100vh-220px)] lg:min-h-[550px]">
+      {/* Scrollable Container - Only scrolls on LG */}
+      <div className="flex-1 lg:overflow-hidden rounded-2xl border bg-brand-card border-brand transition-colors duration-300 shadow-sm flex flex-col">
+        {/* Desktop Table View (lg+) */}
+        <div className="hidden lg:block overflow-auto no-scrollbar sm:scrollbar relative flex-1">
+          <table className="w-full min-w-[1000px] border-collapse">
+            <thead className="sticky top-0 z-20 bg-gray-50/95 dark:bg-gray-900/95 backdrop-blur-sm shadow-sm transition-colors">
+              <tr className="border-b border-brand transition-colors">
+                {headers.map((h) => (
+                  <th
+                    key={h.field}
+                    onClick={() => handleSort(h.field)}
+                    className={`py-4 px-6 text-left text-[10px] font-bold uppercase tracking-widest cursor-pointer transition-colors select-none text-brand-muted hover:text-primary ${h.field === 'amount' ? 'text-right' : ''
+                      } ${sortField === h.field ? 'text-primary' : ''}`}
+                  >
+                    <div className="flex items-center gap-1">
+                      {h.label}
+                      <SortIcon field={h.field} />
+                    </div>
+                  </th>
+                ))}
+                {isAdmin && (
+                  <th className="py-4 px-6 text-right text-[10px] font-bold uppercase tracking-widest text-brand-muted">
+                    Actions
+                  </th>
+                )}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100 dark:divide-gray-800/30">
+              {paginated.map((t) => (
+                <TransactionRow
+                  key={t.id}
+                  transaction={t}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
+                />
               ))}
-              {isAdmin && (
-                <th className="py-4 px-6 text-right text-[10px] font-bold uppercase tracking-widest text-brand-muted">
-                  Actions
-                </th>
-              )}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100 dark:divide-gray-800/30">
-            {sorted.map((t) => (
-              <TransactionRow
+            </tbody>
+          </table>
+        </div>
+
+        {/* Mobile/Tablet Card View */}
+        <div className="lg:hidden flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {paginated.map((t) => (
+              <TransactionCard
                 key={t.id}
                 transaction={t}
                 onEdit={onEdit}
                 onDelete={onDelete}
               />
             ))}
-          </tbody>
-        </table>
+          </div>
+        </div>
+
+        {/* Sticky Pagination Controls - Inside the same card container but at bottom */}
+        {totalPages > 1 && (
+          <div className="sticky bottom-0 z-20 flex items-center justify-between px-3 py-2 bg-white/95 dark:bg-[#0A0C14]/95 backdrop-blur-md border-t border-brand transition-colors">
+            <p className="text-[11px] font-bold text-gray-500 uppercase tracking-widest">
+              PAGE {currentPage} OF {totalPages}
+            </p>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+                className="p-1 rounded-xl bg-gray-50 dark:bg-white/5 border border-brand text-gray-400 hover:text-primary disabled:opacity-30 transition-all active:scale-90"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                  disabled={currentPage === totalPages}
+                  className="p-1 rounded-xl bg-gray-50 dark:bg-white/5 border border-brand text-gray-400 hover:text-primary disabled:opacity-30 transition-all active:scale-90"
+              >
+                  <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )

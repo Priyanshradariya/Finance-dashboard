@@ -40,11 +40,11 @@ export default function SpendingDonutChart() {
         </div>
       </div>
       
-      <div className="relative flex-1 flex flex-col items-center justify-center min-h-[300px]">
+      <div className="relative flex-1 flex flex-col items-center justify-center min-h-[250px] sm:min-h-[300px]">
         {/* Total Assets text in center - Vault Style */}
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-          <span className="text-[10px] font-bold text-brand-muted uppercase tracking-widest leading-none mb-1">Total Assets</span>
-          <span className="text-2xl font-black text-brand-main tracking-tighter">
+          <span className="text-[9px] sm:text-[10px] font-bold text-brand-muted uppercase tracking-widest leading-none mb-1">Total Assets</span>
+          <span className="text-xl sm:text-2xl font-black text-brand-main tracking-tighter">
             {formatCurrency(totalBalance).replace('₹', '₹ ')}
           </span>
         </div>
@@ -56,8 +56,8 @@ export default function SpendingDonutChart() {
                 data={data}
                 cx="50%"
                 cy="50%"
-                innerRadius={85}
-                outerRadius={110}
+                innerRadius={typeof window !== 'undefined' && window.innerWidth < 640 ? 65 : 85}
+                outerRadius={typeof window !== 'undefined' && window.innerWidth < 640 ? 85 : 110}
                 paddingAngle={4}
                 dataKey="value"
                 strokeWidth={0}

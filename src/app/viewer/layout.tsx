@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useRoleStore } from '@/store/useRoleStore'
 import Sidebar from '@/components/common/Sidebar'
+import BottomNav from '@/components/common/BottomNav'
 
 export default function ViewerLayout({
   children,
@@ -36,11 +37,12 @@ export default function ViewerLayout({
   }
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-brand-bg">
       <Sidebar />
-      <main className="flex-1 ml-64 min-h-screen">
+      <main className="flex-1 lg:ml-64 min-h-screen pb-20 lg:pb-0 max-w-full overflow-y-auto lg:overflow-hidden">
         {children}
       </main>
+      <BottomNav />
     </div>
   )
 }

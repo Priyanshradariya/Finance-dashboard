@@ -27,7 +27,7 @@ export default function AdminUsersPage() {
   return (
     <>
       <Topbar title="User Management" />
-      <div className="p-8 space-y-6">
+      <div className="p-4 sm:p-8 space-y-6 pb-20 sm:pb-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">Active Entities</h2>

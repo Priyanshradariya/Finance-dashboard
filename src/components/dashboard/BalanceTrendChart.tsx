@@ -50,17 +50,17 @@ export default function BalanceTrendChart() {
   ]
 
   return (
-    <Card className="flex flex-col h-full min-h-[450px] w-full overflow-hidden">
+    <Card className="flex flex-col h-full min-h-[350px] sm:min-h-[450px] w-full overflow-hidden">
       <div className="flex items-center justify-between mb-8 px-2 flex-shrink-0">
         <div>
-          <h3 className="text-base font-black text-gray-900 dark:text-white uppercase tracking-tight leading-none mb-1">
+          <h3 className="text-sm sm:text-base font-black text-gray-900 dark:text-white uppercase tracking-tight leading-none mb-1">
             Capital Velocity
           </h3>
-          <p className="text-[10px] sm:text-xs mt-0.5 text-gray-500 dark:text-gray-400 font-medium">
+          <p className="text-[9px] sm:text-xs mt-0.5 text-gray-500 dark:text-gray-400 font-medium">
             {isMultiUser ? 'Comparative multi-user audit' : 'Net liquidation accumulation per cycle'}
           </p>
         </div>
-        <div className="flex bg-gray-100 dark:bg-gray-800/50 p-1.5 rounded-xl border border-brand transition-colors">
+        <div className="hidden sm:flex bg-gray-100 dark:bg-gray-800/50 p-1.5 rounded-xl border border-brand transition-colors">
           <span className="px-3 py-1 text-[10px] font-black rounded-lg bg-white dark:bg-gray-700 shadow-sm dark:shadow-none text-gray-900 dark:text-gray-100 uppercase tracking-widest leading-none">ANNUAL VIEW</span>
         </div>
       </div>

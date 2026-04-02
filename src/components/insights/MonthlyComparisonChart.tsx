@@ -43,17 +43,17 @@ export default function MonthlyComparisonChart() {
   }
 
   return (
-    <Card className="flex flex-col min-h-[550px] w-full overflow-hidden border-brand-accent/20 pb-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-12 px-2 gap-4 flex-shrink-0">
+    <Card className="flex flex-col min-h-[400px] sm:min-h-[550px] w-full overflow-hidden border-brand-accent/20 pb-4 sm:pb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 sm:mb-12 px-2 gap-4 flex-shrink-0">
         <div>
-          <h3 className="text-2xl font-black text-gray-900 dark:text-white transition-colors uppercase tracking-tight leading-none mb-2">
+          <h3 className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white transition-colors uppercase tracking-tight leading-none mb-2">
              Cashflow Seasonality
           </h3>
-          <p className="text-[11px] text-gray-500 dark:text-gray-400 font-bold uppercase tracking-widest opacity-60">
+          <p className="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 font-bold uppercase tracking-widest opacity-60">
              Liquid Flow Dynamics • 12-Month Fiscal Analysis
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-3">
           <div className="px-5 py-2.5 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/20 flex items-center gap-2">
               <div className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shadow-[0_0_12px_rgba(var(--brand-primary),0.6)]" />
               <span className="text-[10px] font-black text-primary uppercase tracking-[0.25em] leading-none">ANALYSIS READY</span>
@@ -61,16 +61,12 @@ export default function MonthlyComparisonChart() {
         </div>
       </div>
 
-      {/* 
-          EXPLICIT SCALE CONTROL:
-          Increased height to 420px and added 'bottom: 40' margin to accommodate the dy={20} X-Axis labels.
-      */}
-      <div className="relative w-full h-[420px] min-w-0">
+      <div className="relative w-full h-[300px] sm:h-[420px] min-w-0">
         {isMounted ? (
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart 
               data={data}
-              margin={{ top: 20, right: 20, left: -10, bottom: 40 }}
+              margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
             >
               <defs>
                 <linearGradient id="incomeGrad" x1="0" y1="0" x2="0" y2="1">
@@ -93,19 +89,19 @@ export default function MonthlyComparisonChart() {
               <XAxis
                 dataKey="month"
                 stroke={textColor}
-                tick={{ fontSize: 11, fontWeight: 900, fill: textColor }}
+                tick={{ fontSize: 9, fontWeight: 900, fill: textColor }}
                 axisLine={false}
                 tickLine={false}
-                dy={25}
+                interval={isMounted && window.innerWidth < 640 ? 1 : 0}
               />
               
               <YAxis
                 stroke={textColor}
-                tick={{ fontSize: 10, fontWeight: 800, fill: textColor }}
+                tick={{ fontSize: 9, fontWeight: 800, fill: textColor }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`}
-                dx={-10}
+                width={40}
               />
               
               <Tooltip
@@ -113,27 +109,21 @@ export default function MonthlyComparisonChart() {
                 content={({ active, payload, label }) => {
                   if (active && payload && payload.length) {
                     return (
-                      <div className="bg-white dark:bg-[#08090F] border border-gray-100 dark:border-gray-800 p-6 rounded-[28px] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.4)] backdrop-blur-2xl">
-                        <div className="flex items-center gap-3 mb-5 pb-4 border-b border-gray-100 dark:border-gray-800/50">
+                      <div className="bg-white dark:bg-[#08090F] border border-gray-100 dark:border-gray-800 p-4 sm:p-6 rounded-2xl sm:rounded-[28px] shadow-xl backdrop-blur-2xl">
+                        <div className="flex items-center gap-3 mb-3 sm:mb-5 pb-2 sm:pb-4 border-b border-gray-100 dark:border-gray-800/50">
                            <div className="w-2.5 h-2.5 rounded-full bg-primary" />
-                           <p className="text-[12px] font-black text-brand-muted uppercase tracking-[0.25em]">{label} AUDIT</p>
+                           <p className="text-[10px] sm:text-[12px] font-black text-brand-muted uppercase tracking-[0.2em]">{label} AUDIT</p>
                         </div>
-                        <div className="space-y-5">
+                        <div className="space-y-3 sm:space-y-5">
                           {payload.map((p: any) => (
-                            <div key={p.name} className="flex flex-col gap-1.5">
+                            <div key={p.name} className="flex flex-col gap-1">
                               <div className="flex items-center gap-2">
                                 <div className="w-2 h-2 rounded-full" style={{ backgroundColor: p.stroke }} />
-                                <span className="text-[11px] font-black text-brand-muted uppercase tracking-tighter opacity-70">{p.name}</span>
+                                <span className="text-[9px] sm:text-[11px] font-black text-brand-muted uppercase tracking-tighter opacity-70">{p.name}</span>
                               </div>
-                              <span className="text-xl font-black text-brand-main tracking-tight">₹{p.value.toLocaleString('en-IN')}</span>
+                              <span className="text-base sm:text-l font-black text-brand-main tracking-tight">₹{p.value.toLocaleString('en-IN')}</span>
                             </div>
                           ))}
-                        </div>
-                        <div className="mt-5 pt-4 border-t border-gray-100 dark:border-gray-800/50">
-                           <div className="flex justify-between items-center text-[10px] font-black text-primary uppercase tracking-[0.15em]">
-                              <span>Status Code</span>
-                              <span>STABLE-200</span>
-                           </div>
                         </div>
                       </div>
                     )
@@ -144,15 +134,15 @@ export default function MonthlyComparisonChart() {
               
               <Legend
                 verticalAlign="top"
-                align="right"
+                align="center"
                 iconType="circle"
-                iconSize={10}
+                iconSize={8}
                 wrapperStyle={{ 
-                  paddingBottom: 60, 
-                  fontSize: 11, 
+                  paddingBottom: 20, 
+                  fontSize: 9, 
                   fontWeight: 900, 
                   textTransform: 'uppercase', 
-                  letterSpacing: '0.25em',
+                  letterSpacing: '0.15em',
                   color: textColor 
                 }}
               />
@@ -162,10 +152,10 @@ export default function MonthlyComparisonChart() {
                 dataKey="income"
                 name="Inward Flow"
                 stroke={incomeColors.stroke}
-                strokeWidth={6}
+                strokeWidth={4}
                 fill="url(#incomeGrad)"
-                dot={{ r: 5, strokeWidth: 2.5, fill: isDark ? '#0A0C14' : '#fff' }}
-                activeDot={{ r: 9, strokeWidth: 0 }}
+                dot={{ r: 3, strokeWidth: 2, fill: isDark ? '#0A0C14' : '#fff' }}
+                activeDot={{ r: 6, strokeWidth: 0 }}
                 animationDuration={2500}
                 animationEasing="ease-in-out"
               />
@@ -175,10 +165,10 @@ export default function MonthlyComparisonChart() {
                 dataKey="expense"
                 name="Outward Flow"
                 stroke={expenseColors.stroke}
-                strokeWidth={6}
+                strokeWidth={4}
                 fill="url(#expenseGrad)"
-                dot={{ r: 5, strokeWidth: 2.5, fill: isDark ? '#0A0C14' : '#fff' }}
-                activeDot={{ r: 9, strokeWidth: 0 }}
+                dot={{ r: 3, strokeWidth: 2, fill: isDark ? '#0A0C14' : '#fff' }}
+                activeDot={{ r: 6, strokeWidth: 0 }}
                 animationDuration={2500}
                 animationEasing="ease-in-out"
               />

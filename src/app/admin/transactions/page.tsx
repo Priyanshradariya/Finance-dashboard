@@ -93,7 +93,7 @@ export default function AdminTransactions() {
   return (
     <>
       <Topbar title="Transactions" />
-      <div className="p-8 space-y-6">
+      <div className="p-4 sm:p-8 space-y-6">
         {/* Toolbar */}
         <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
           <div className="w-full sm:w-80">

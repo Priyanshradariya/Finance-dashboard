@@ -11,7 +11,7 @@ export default function AdminInsights() {
   return (
     <>
       <Topbar title="Insights" />
-      <div className="p-8 space-y-6">
+      <div className="p-4 sm:p-8 space-y-6 pb-20 sm:pb-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <TopCategoryCard />
           <IncomeExpenseGauge />

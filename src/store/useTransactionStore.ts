@@ -31,7 +31,7 @@ export const useTransactionStore = create<TransactionStore>()(
     }),
     {
       name: 'zorvyn-transactions',
-      version: 2,
+      version: 3,
     }
   )
 )

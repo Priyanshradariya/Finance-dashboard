@@ -23,7 +23,7 @@ export default function TransactionRow({
   return (
     <tr className="group transition-colors duration-200 hover:bg-gray-50/50 dark:hover:bg-gray-800/10 border-b border-gray-100 dark:border-gray-800/50">
       <td className="py-4 px-6">
-        <span className="text-xs font-medium text-gray-500">
+        <span className="text-xs font-medium text-gray-500 whitespace-nowrap">
           {new Date(transaction.date).toLocaleDateString('en-IN', {
             day: '2-digit',
             month: 'short',
@@ -32,7 +32,7 @@ export default function TransactionRow({
         </span>
       </td>
       <td className="py-4 px-6">
-        <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+        <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 whitespace-nowrap">
           {transaction.description}
         </span>
       </td>
@@ -53,7 +53,7 @@ export default function TransactionRow({
       </td>
       <td className="py-4 px-6 text-right">
         <span
-          className={`text-sm font-semibold ${
+          className={`text-sm font-semibold whitespace-nowrap ${
             transaction.type === 'income' ? 'text-emerald-500' : 'text-rose-500'
           }`}
         >
@@ -62,7 +62,7 @@ export default function TransactionRow({
       </td>
       {isAdmin && (
         <td className="py-4 px-6">
-          <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="flex items-center justify-end gap-1">
             <button
               id={`edit-${transaction.id}`}
               onClick={() => onEdit?.(transaction)}
