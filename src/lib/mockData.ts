@@ -1,54 +1,94 @@
 import { Transaction } from '@/types'
 
+// Seeded random generator to ensure static data across reloads
+const createRandom = (seed: number) => {
+  return () => {
+    seed = (seed * 9301 + 49297) % 233280
+    return seed / 233280
+  }
+}
+const random = createRandom(12345)
+
+const generateYearlyData = (year: number) => {
+  const categories = {
+    income: ['Income', 'Dividends', 'Freelance', 'Bonus'],
+    expense: ['Rent', 'Food', 'Utilities', 'Shopping', 'Transport', 'Health', 'Entertainment']
+  }
+
+  const userIds = ['viewer1', 'viewer2']
+  const transactions: Transaction[] = []
+  let idCounter = 1
+
+  for (let month = 0; month < 12; month++) {
+    const monthStr = String(month + 1).padStart(2, '0')
+    const daysInMonth = new Date(year, month + 1, 0).getDate()
+
+    for (const userId of userIds) {
+      const typedUserId = userId as 'viewer1' | 'viewer2'
+      // Monthly Salary
+      transactions.push({
+        id: `txn_${year}_${monthStr}_${idCounter++}`,
+        userId: typedUserId,
+        date: `${year}-${monthStr}-01`,
+        description: `${userId === 'viewer1' ? 'Project Milestone' : 'Executive Paycheck'} - ${monthStr}/${year}`,
+        category: 'Income',
+        type: 'income',
+        amount: userId === 'viewer1' ? 75000 + random() * 10000 : 95000 + random() * 10000
+      })
+
+      // Monthly Rent
+      transactions.push({
+        id: `txn_${year}_${monthStr}_${idCounter++}`,
+        userId: typedUserId,
+        date: `${year}-${monthStr}-03`,
+        description: `Monthly Rental Coverage - ${monthStr}/${year}`,
+        category: 'Rent',
+        type: 'expense',
+        amount: userId === 'viewer1' ? 18500 : 22000
+      })
+
+      // Random expenses throughout the month
+      const numExpenses = 15 + Math.floor(random() * 5) // Fixed amount per month
+      for (let i = 0; i < numExpenses; i++) {
+        const day = Math.floor(random() * (daysInMonth - 5)) + 4
+        const dayStr = String(day).padStart(2, '0')
+        const cat = categories.expense[Math.floor(random() * categories.expense.length)]
+        
+        transactions.push({
+          id: `txn_${year}_${monthStr}_${idCounter++}`,
+          userId: typedUserId,
+          date: `${year}-${monthStr}-${dayStr}`,
+          description: `${cat} - Transaction ${i + 1}`,
+          category: cat,
+          type: 'expense',
+          amount: Math.floor(500 + random() * 15000)
+        })
+      }
+
+      // Occasional extra income
+      if (random() > 0.7) {
+        transactions.push({
+          id: `txn_${year}_${monthStr}_${idCounter++}`,
+          userId: typedUserId,
+          date: `${year}-${monthStr}-25`,
+          description: `Freelance/Dividends Surplus`,
+          category: 'Income',
+          type: 'income',
+          amount: Math.floor(5000 + random() * 20000)
+        })
+      }
+    }
+  }
+  return transactions
+}
+
+// Generate data for 2025 and 2024 (last year) and part of 2026
+const data2024 = generateYearlyData(2024)
+const data2025 = generateYearlyData(2025)
+const data2026 = generateYearlyData(2026).filter(t => new Date(t.date) <= new Date('2026-04-03'))
+
 export const mockTransactions: Transaction[] = [
-  // --- JANUARY 2026 ---
-  { id: "txn_001", userId: "viewer1", date: "2026-01-01", description: "Project Milestone A", category: "Income", type: "income", amount: 45000 },
-  { id: "txn_002", userId: "viewer2", date: "2026-01-02", description: "Monthly Base Salary", category: "Income", type: "income", amount: 82000 },
-  { id: "txn_003", userId: "viewer1", date: "2026-01-03", description: "Prime Real Estate Rent", category: "Rent", type: "expense", amount: 18500 },
-  { id: "txn_004", userId: "viewer2", date: "2026-01-05", description: "City Center Apartment", category: "Rent", type: "expense", amount: 22000 },
-  { id: "txn_005", userId: "viewer1", date: "2026-01-07", description: "Whole Foods Grocery", category: "Food", type: "expense", amount: 4200 },
-  { id: "txn_006", userId: "viewer2", date: "2026-01-08", description: "Gourmet Dinner", category: "Food", type: "expense", amount: 3500 },
-  { id: "txn_007", userId: "viewer1", date: "2026-01-10", description: "Electricity & Water", category: "Utilities", type: "expense", amount: 2100 },
-  { id: "txn_008", userId: "viewer2", date: "2026-01-12", description: "High-speed Fiber", category: "Utilities", type: "expense", amount: 1200 },
-  { id: "txn_009", userId: "viewer1", date: "2026-01-15", description: "Apple Store Purchase", category: "Shopping", type: "expense", amount: 12500 },
-  { id: "txn_010", userId: "viewer2", date: "2026-01-18", description: "Fuel Refill", category: "Transport", type: "expense", amount: 4500 },
-  { id: "txn_011", userId: "viewer1", date: "2026-01-20", description: "Stock Dividends", category: "Income", type: "income", amount: 12000 },
-  { id: "txn_012", userId: "viewer2", date: "2026-01-22", description: "Uber Premium", category: "Transport", type: "expense", amount: 850 },
-  { id: "txn_013", userId: "viewer1", date: "2026-01-25", description: "Nike Store", category: "Shopping", type: "expense", amount: 6000 },
-  { id: "txn_014", userId: "viewer2", date: "2026-01-28", description: "Dental Checkup", category: "Health", type: "expense", amount: 2500 },
-  { id: "txn_015", userId: "viewer1", date: "2026-01-30", description: "Starbucks Coffee", category: "Food", type: "expense", amount: 450 },
-
-  // --- FEBRUARY 2026 ---
-  { id: "txn_016", userId: "viewer1", date: "2026-02-01", description: "February Retainer", category: "Income", type: "income", amount: 65000 },
-  { id: "txn_017", userId: "viewer2", date: "2026-02-02", description: "Performance Bonus", category: "Income", type: "income", amount: 25000 },
-  { id: "txn_018", userId: "viewer1", date: "2026-02-03", description: "Monthly Rent", category: "Rent", type: "expense", amount: 18500 },
-  { id: "txn_019", userId: "viewer2", date: "2026-02-04", description: "Apartment Rent", category: "Rent", type: "expense", amount: 22000 },
-  { id: "txn_020", userId: "viewer1", date: "2026-02-06", description: "Sushi Night", category: "Food", type: "expense", amount: 2800 },
-  { id: "txn_021", userId: "viewer1", date: "2026-02-08", description: "Gas Bill", category: "Utilities", type: "expense", amount: 800 },
-  { id: "txn_022", userId: "viewer2", date: "2026-02-10", description: "Gym Membership", category: "Health", type: "expense", amount: 3000 },
-  { id: "txn_023", userId: "viewer1", date: "2026-02-12", description: "Zara Shopping", category: "Shopping", type: "expense", amount: 9500 },
-  { id: "txn_024", userId: "viewer2", date: "2026-02-14", description: "Valentines Dinner", category: "Food", type: "expense", amount: 6800 },
-  { id: "txn_025", userId: "viewer1", date: "2026-02-16", description: "Car Service", category: "Transport", type: "expense", amount: 12000 },
-  { id: "txn_026", userId: "viewer2", date: "2026-02-20", description: "Public Transit Pass", category: "Transport", type: "expense", amount: 2500 },
-  { id: "txn_027", userId: "viewer1", date: "2026-02-22", description: "Freelance UI Polish", category: "Income", type: "income", amount: 15000 },
-  { id: "txn_028", userId: "viewer2", date: "2026-02-24", description: "Amazon cloud", category: "Utilities", type: "expense", amount: 4500 },
-  { id: "txn_029", userId: "viewer1", date: "2026-02-26", description: "Vitamins & Meds", category: "Health", type: "expense", amount: 1200 },
-  { id: "txn_030", userId: "viewer2", date: "2026-02-28", description: "Netflix 4K", category: "Entertainment", type: "expense", amount: 649 },
-
-  // --- MARCH 2026 ---
-  { id: "txn_031", userId: "viewer1", date: "2026-03-01", description: "March Full Salary", category: "Income", type: "income", amount: 85000 },
-  { id: "txn_032", userId: "viewer2", date: "2026-03-01", description: "Executive Paycheck", category: "Income", type: "income", amount: 92000 },
-  { id: "txn_033", userId: "viewer1", date: "2026-03-03", description: "Monthly Rent", category: "Rent", type: "expense", amount: 18500 },
-  { id: "txn_034", userId: "viewer2", date: "2026-03-03", description: "Apartment Rent", category: "Rent", type: "expense", amount: 22000 },
-  { id: "txn_035", userId: "viewer1", date: "2026-03-05", description: "New Smartphone", category: "Shopping", type: "expense", amount: 45000 },
-  { id: "txn_036", userId: "viewer2", date: "2026-03-07", description: "Gaming Console", category: "Entertainment", type: "expense", amount: 35000 },
-  { id: "txn_037", userId: "viewer1", date: "2026-03-10", description: "Costco Groceries", category: "Food", type: "expense", amount: 8500 },
-  { id: "txn_038", userId: "viewer2", date: "2026-03-12", description: "Health Insurance", category: "Health", type: "expense", amount: 15000 },
-  { id: "txn_039", userId: "viewer1", date: "2026-03-15", description: "Crypto Gains", category: "Income", type: "income", amount: 22000 },
-  { id: "txn_040", userId: "viewer2", date: "2026-03-18", description: "Pet Grooming", category: "Food", type: "expense", amount: 1200 },
-  { id: "txn_041", userId: "viewer1", date: "2026-03-20", description: "Concert Tickets", category: "Entertainment", type: "expense", amount: 12000 },
-  { id: "txn_042", userId: "viewer2", date: "2026-03-22", description: "High Speed Internet", category: "Utilities", type: "expense", amount: 2200 },
-  { id: "txn_043", userId: "viewer1", date: "2026-03-25", description: "Spring Jacket", category: "Shopping", type: "expense", amount: 4500 },
-  { id: "txn_044", userId: "viewer2", date: "2026-03-28", description: "Fine Dining", category: "Food", type: "expense", amount: 9500 },
-  { id: "txn_045", userId: "viewer1", date: "2026-03-31", description: "Monthly Savings Bonus", category: "Income", type: "income", amount: 5000 },
-]
+  ...data2026,
+  ...data2025,
+  ...data2024,
+].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())

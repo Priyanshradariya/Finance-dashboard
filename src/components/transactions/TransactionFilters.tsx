@@ -35,27 +35,42 @@ export default function TransactionFilters({
 }: TransactionFiltersProps) {
   const { role } = useRoleStore()
   const isAdmin = role === 'admin'
-  const [isDateOpen, setIsDateOpen] = useState(false)
-  const datePopoverRef = useRef<HTMLDivElement>(null)
+  const [rangeOption, setRangeOption] = useState('all')
 
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (datePopoverRef.current && !datePopoverRef.current.contains(event.target as Node)) {
-        setIsDateOpen(false)
-      }
+  const setRange = (option: string) => {
+    setRangeOption(option)
+    const now = new Date('2026-04-03')
+    let from = ''
+    let to = now.toISOString().split('T')[0]
+
+    if (option === 'last-week') {
+      const d = new Date(now)
+      d.setDate(d.getDate() - 7)
+      from = d.toISOString().split('T')[0]
+    } else if (option === 'last-month') {
+      const d = new Date(now)
+      d.setMonth(d.getMonth() - 1)
+      from = d.toISOString().split('T')[0]
+    } else if (option === '3-months') {
+      const d = new Date(now)
+      d.setMonth(d.getMonth() - 3)
+      from = d.toISOString().split('T')[0]
+    } else if (option === 'all') {
+      from = ''
+      to = ''
     }
-    document.addEventListener("mousedown", handleClickOutside)
-    return () => document.removeEventListener("mousedown", handleClickOutside)
-  }, [])
 
-  const dateClass = "px-3 py-2 rounded-xl text-xs font-medium transition-all duration-200 outline-none bg-white dark:bg-[#12141C] border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-200 hover:border-blue-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/10 shadow-sm"
+    if (option !== 'custom') {
+      onDateFromChange(from)
+      onDateToChange(to)
+    }
+  }
 
   const handleClearAll = () => {
     onTypeChange('all')
     onCategoryChange('all')
     if (onUserChange) onUserChange('all')
-    onDateFromChange('')
-    onDateToChange('')
+    setRange('all')
   }
 
   const typeOptions = [
@@ -73,6 +88,14 @@ export default function TransactionFilters({
     { label: 'All Users', value: 'all' },
     { label: 'Accounts Team', value: 'viewer1' },
     { label: 'Operations', value: 'viewer2' },
+  ]
+
+  const rangeOptions = [
+    { label: 'All Time', value: 'all' },
+    { label: 'Last Week', value: 'last-week' },
+    { label: 'Last Month', value: 'last-month' },
+    { label: '3 Months', value: '3-months' },
+    { label: 'Custom Range', value: 'custom' },
   ]
 
   if (!isVisible) return null
@@ -110,68 +133,33 @@ export default function TransactionFilters({
           </div>
         )}
 
-        <div className={isAdmin ? "sm:col-span-2 lg:col-span-3" : "sm:col-span-2 lg:col-span-5"}>
+        <div className={isAdmin ? "sm:col-span-2 lg:col-span-4" : "sm:col-span-2 lg:col-span-6"}>
           <label className="block text-[11px] font-semibold mb-2 text-gray-500/70 dark:text-gray-400">Temporal Range</label>
-          <div className="relative" ref={datePopoverRef}>
-            <button
-              onClick={() => setIsDateOpen(!isDateOpen)}
-              className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs font-bold transition-all duration-300 border ${
-                dateFrom || dateTo 
-                ? 'bg-blue-500/5 border-blue-500/30 text-blue-600 dark:text-blue-400' 
-                : 'bg-white dark:bg-[#12141C] border-gray-200 dark:border-gray-800 text-gray-500'
-              } hover:border-blue-400 shadow-sm`}
-            >
-              <div className="flex items-center gap-2 truncate">
-                <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
-                <span className="truncate">
-                  {dateFrom && dateTo 
-                    ? `${new Date(dateFrom).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })} - ${new Date(dateTo).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}`
-                    : dateFrom ? `From ${new Date(dateFrom).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}`
-                    : dateTo ? `Until ${new Date(dateTo).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}`
-                    : 'Select Date Range'
-                  }
-                </span>
-              </div>
-              {(dateFrom || dateTo) && (
-                <div 
-                  onClick={(e) => { e.stopPropagation(); onDateFromChange(''); onDateToChange(''); }}
-                  className="p-0.5 rounded-md hover:bg-red-500/10 hover:text-red-500 transition-colors"
-                >
-                  <X className="w-3 h-3" />
-                </div>
-              )}
-            </button>
-
-            {isDateOpen && (
-              <div className="absolute top-full mt-2 left-0 z-50 p-4 bg-white dark:bg-[#0F111A] rounded-2xl border border-gray-200 dark:border-gray-800 shadow-2xl animate-in zoom-in-95 duration-200 origin-top-left min-w-[280px]">
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">Start Cycle</label>
-                    <input
-                      type="date"
-                      value={dateFrom}
-                      onChange={(e) => onDateFromChange(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl text-xs bg-gray-50/50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 outline-none text-gray-700 dark:text-gray-200 focus:border-blue-500/50"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">Completion</label>
-                    <input
-                      type="date"
-                      value={dateTo}
-                      onChange={(e) => onDateToChange(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl text-xs bg-gray-50/50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 outline-none text-gray-700 dark:text-gray-200 focus:border-blue-500/50"
-                    />
-                  </div>
-                  <button 
-                    onClick={() => setIsDateOpen(false)}
-                    className="w-full py-2 bg-blue-500 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-blue-600 transition-colors shadow-lg shadow-blue-500/20"
-                  >
-                    Apply Range
-                  </button>
-                </div>
-              </div>
-            )}
+          <div className="flex flex-col sm:flex-row gap-3">
+             <div className="flex-1 min-w-[140px]">
+                <CustomSelect
+                  options={rangeOptions}
+                  value={rangeOption}
+                  onChange={setRange}
+                />
+             </div>
+             {rangeOption === 'custom' && (
+               <div className="flex items-center gap-2 animate-in slide-in-from-left-2 duration-300">
+                  <input
+                    type="date"
+                    value={dateFrom}
+                    onChange={(e) => onDateFromChange(e.target.value)}
+                    className="flex-1 min-w-[120px] px-3 py-2 rounded-xl text-[11px] font-bold bg-white dark:bg-[#12141C] border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-200 hover:border-blue-400 focus:border-blue-500 transition-all outline-none"
+                  />
+                  <span className="text-gray-400 font-bold text-[10px]">TO</span>
+                  <input
+                    type="date"
+                    value={dateTo}
+                    onChange={(e) => onDateToChange(e.target.value)}
+                    className="flex-1 min-w-[120px] px-3 py-2 rounded-xl text-[11px] font-bold bg-white dark:bg-[#12141C] border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-200 hover:border-blue-400 focus:border-blue-500 transition-all outline-none"
+                  />
+               </div>
+             )}
           </div>
         </div>
 

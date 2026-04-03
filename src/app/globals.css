@@ -32,15 +32,13 @@
   }
 
   .dark {
-    /* The Vault (Dark) implementation */
-    --brand-primary: #3B82F6; 
-    /* Blue-500 for Dark mode contrast */
-    --brand-secondary: #14B8A6;
-    --brand-tertiary: #EF4444;
-    --brand-accent: #38BDF8; /* Light Sky Blue */
-    --brand-bg: #0A0C14;
-    --brand-card: #151921;
-    /* Match "The Vault" card grey-black */
+    /* The Electric (Mixed Dark) implementation */
+    --brand-primary: #A3E635;   /* Electric Lime */
+    --brand-secondary: #22D3EE; /* Vivid Cyan */
+    --brand-tertiary: #FB923C;  /* Bright Orange */
+    --brand-accent: #F87171;    /* Bright Red */
+    --brand-bg: #050505;        /* Deep Black Background */
+    --brand-card: #0F1116;
     --brand-text-main: #F9FAFB;
     --brand-text-muted: #94A3B8;
     --brand-border: #1E293B;

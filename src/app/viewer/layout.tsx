@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useRoleStore } from '@/store/useRoleStore'
 import Sidebar from '@/components/common/Sidebar'
 import BottomNav from '@/components/common/BottomNav'
+import GlobalLogoutModal from '@/components/common/GlobalLogoutModal'
 
 export default function ViewerLayout({
   children,
@@ -43,6 +44,7 @@ export default function ViewerLayout({
         {children}
       </main>
       <BottomNav />
+      <GlobalLogoutModal />
     </div>
   )
 }

@@ -21,7 +21,7 @@ export default function Sidebar() {
     : baseNavItems
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-64 hidden lg:flex flex-col z-40 transition-colors duration-500 bg-white dark:bg-[#0A0C14] border-r border-gray-100 dark:border-gray-800">
+    <aside className="fixed left-0 top-0 h-screen w-64 hidden lg:flex flex-col z-40 transition-colors duration-500 bg-white dark:bg-brand-bg border-r border-gray-100 dark:border-gray-800">
       {/* Logo */}
       <div className="flex items-center gap-3 px-6 py-6 border-b border-gray-50 dark:border-white/5">
         <div className="flex items-center justify-center transition-colors">

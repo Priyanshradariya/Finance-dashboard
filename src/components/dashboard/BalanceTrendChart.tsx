@@ -2,8 +2,9 @@
 
 import { useRoleStore } from '@/store/useRoleStore'
 import { useTransactionStore } from '@/store/useTransactionStore'
-import { computeMonthlyTrend, computeMultiUserTrend } from '@/lib/computeInsights'
+import { computeTrend, computeMultiUserTrend } from '@/lib/computeInsights'
 import Card from '@/components/common/Card'
+import TimeframeFilter, { Timeframe } from '@/components/common/TimeframeFilter'
 import {
   AreaChart,
   Area,
@@ -19,9 +20,10 @@ import { useEffect, useState } from 'react'
 export default function BalanceTrendChart() {
   const { role, adminUserFilter, theme } = useRoleStore()
   const { transactions: allTransactions } = useTransactionStore()
+  const [timeframe, setTimeframe] = useState<Timeframe>('1M')
+
   const isAdmin = role === 'admin'
   const filterUserId = isAdmin ? adminUserFilter : role
-
   const isMultiUser = isAdmin && filterUserId === 'all'
 
   const userIds = isMultiUser
@@ -29,8 +31,8 @@ export default function BalanceTrendChart() {
     : []
 
   const chartData = isMultiUser
-    ? computeMultiUserTrend(allTransactions)
-    : computeMonthlyTrend(filterUserId === 'all' ? allTransactions : allTransactions.filter(t => t.userId === filterUserId))
+    ? computeMultiUserTrend(allTransactions, timeframe)
+    : computeTrend(filterUserId === 'all' ? allTransactions : allTransactions.filter(t => t.userId === filterUserId), timeframe)
 
   const [isMounted, setIsMounted] = useState(false)
   useEffect(() => {
@@ -41,7 +43,13 @@ export default function BalanceTrendChart() {
   const gridColor = isDark ? '#1E293B' : '#E2E8F0'
   const textColor = isDark ? '#94A3B8' : '#64748B'
 
-  const palette = [
+  const palette = isDark ? [
+    { stroke: '#A3E635', fill: '#A3E635' }, // Electric Lime
+    { stroke: '#22D3EE', fill: '#22D3EE' }, // Vivid Cyan
+    { stroke: '#FB923C', fill: '#FB923C' }, // Bright Orange
+    { stroke: '#F87171', fill: '#F87171' }, // Bright Red
+    { stroke: '#9333EA', fill: '#9333EA' }, // Bright Purple
+  ] : [
     { stroke: '#F59E0B', fill: '#F59E0B' }, // Amber
     { stroke: '#10B981', fill: '#10B981' }, // Emerald
     { stroke: '#6366F1', fill: '#6366F1' }, // Indigo
@@ -51,7 +59,7 @@ export default function BalanceTrendChart() {
 
   return (
     <Card className="flex flex-col h-full min-h-[350px] sm:min-h-[450px] w-full overflow-hidden">
-      <div className="flex items-center justify-between mb-8 px-2 flex-shrink-0">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 px-2 flex-shrink-0">
         <div>
           <h3 className="text-sm sm:text-base font-black text-gray-900 dark:text-white uppercase tracking-tight leading-none mb-1">
             Capital Velocity
@@ -60,9 +68,7 @@ export default function BalanceTrendChart() {
             {isMultiUser ? 'Comparative multi-user audit' : 'Net liquidation accumulation per cycle'}
           </p>
         </div>
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/20 transition-all duration-300">
-          <span className="text-[10px] font-black text-primary uppercase tracking-[0.2em] leading-none">ANNUAL VIEW</span>
-        </div>
+        <TimeframeFilter active={timeframe} onChange={setTimeframe} />
       </div>
 
       <div className="relative flex-1 w-full min-h-[300px] min-w-0 pb-4">
@@ -71,7 +77,7 @@ export default function BalanceTrendChart() {
             <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <CartesianGrid strokeDasharray="4 4" stroke={gridColor} vertical={false} strokeOpacity={0.5} />
               <XAxis
-                dataKey="month"
+                dataKey="name"
                 stroke={textColor}
                 tick={{ fontSize: 10, fontWeight: 700, fill: textColor }}
                 axisLine={false}
@@ -87,7 +93,7 @@ export default function BalanceTrendChart() {
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: isDark ? '#0A0C14' : '#FFFFFF',
+                  backgroundColor: isDark ? '#050505' : '#FFFFFF',
                   border: `1px solid ${isDark ? '#1E293B' : '#E2E8F0'}`,
                   borderRadius: '20px',
                   color: isDark ? '#F9FAFB' : '#111827',
@@ -117,7 +123,7 @@ export default function BalanceTrendChart() {
                     fill={palette[i % palette.length].fill}
                     fillOpacity={0.1}
                     dot={false}
-                    activeDot={{ r: 6, strokeWidth: 3, stroke: isDark ? '#12141C' : '#fff' }}
+                    activeDot={{ r: 6, strokeWidth: 3, stroke: isDark ? '#050505' : '#fff' }}
                     animationDuration={2000}
                   />
                 ))
@@ -126,9 +132,9 @@ export default function BalanceTrendChart() {
                   name="Net Balance"
                   type="monotone"
                   dataKey="balance"
-                  stroke="#6366F1"
+                  stroke={isDark ? '#A3E635' : '#6366F1'}
                   strokeWidth={4}
-                  fill="#6366F1"
+                  fill={isDark ? '#A3E635' : '#6366F1'}
                   fillOpacity={0.1}
                   dot={false}
                   activeDot={{ r: 6, strokeWidth: 3, stroke: isDark ? '#12141C' : '#fff' }}

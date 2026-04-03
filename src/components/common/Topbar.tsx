@@ -16,7 +16,7 @@ export default function Topbar({ title }: { title: string }) {
   ]
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between gap-4 px-4 sm:px-8 py-4 backdrop-blur-xl bg-white/80 dark:bg-[#0A0C14]/80 border-b border-gray-100 dark:border-gray-800 transition-colors duration-200">
+    <header className="sticky top-0 z-30 flex items-center justify-between gap-4 px-4 sm:px-8 py-4 backdrop-blur-xl bg-white/80 dark:bg-brand-bg/80 border-b border-gray-100 dark:border-gray-800 transition-colors duration-200">
       <div>
         {/* Mobile/Tablet Branding (Logo + Brand Name) */}
         <div className="flex lg:hidden items-center gap-3">
@@ -31,14 +31,6 @@ export default function Topbar({ title }: { title: string }) {
           <h1 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white transition-colors">
             {title}
           </h1>
-          <p className="text-[11px] mt-0.5 text-gray-500 dark:text-gray-400 font-medium leading-none">
-            {new Date().toLocaleDateString('en-IN', {
-              weekday: 'long',
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })}
-          </p>
         </div>
       </div>
 

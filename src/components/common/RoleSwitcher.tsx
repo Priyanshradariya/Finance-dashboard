@@ -7,18 +7,7 @@ import { useState } from 'react'
 import LogoutConfirmModal from './LogoutConfirmModal'
 
 export default function RoleSwitcher() {
-  const { logout, theme, toggleTheme } = useRoleStore()
-  const router = useRouter()
-  const [showLogoutModal, setShowLogoutModal] = useState(false)
-
-  const handleLogout = () => {
-    setShowLogoutModal(true)
-  }
-
-  const handleConfirmLogout = () => {
-    logout()
-    router.replace('/login')
-  }
+  const { theme, toggleTheme, setLogoutModalOpen } = useRoleStore()
 
   return (
     <div className="flex items-center gap-0.5">
@@ -31,18 +20,12 @@ export default function RoleSwitcher() {
       </button>
 
       <button
-        onClick={handleLogout}
+        onClick={() => setLogoutModalOpen(true)}
         className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10 transition-all duration-300"
       >
         <LogOut className="w-4 h-4" />
         <span className="hidden lg:inline">Logout</span>
       </button>
-
-      <LogoutConfirmModal 
-        isOpen={showLogoutModal}
-        onClose={() => setShowLogoutModal(false)}
-        onConfirm={handleConfirmLogout}
-      />
     </div>
   )
 }

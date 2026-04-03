@@ -56,86 +56,147 @@ export function computeSpendingByCategory(
 /**
  * Returns 12 months trend with zero padding to ensure chart is never empty
  */
-export function computeMonthlyTrend(
-  transactions: Transaction[]
-): { month: string; income: number; expense: number; balance: number }[] {
-  const year = new Date().getFullYear()
-  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+export function computeTrend(
+  transactions: Transaction[],
+  timeframe: string = '1M'
+): { name: string; income: number; expense: number; balance: number }[] {
+  const now = new Date('2026-04-03')
+  const startDate = new Date(now)
 
-  const monthMap = new Map<string, { income: number; expense: number }>()
-  for (let i = 1; i <= 12; i++) {
-    const monthStr = `${year}-${String(i).padStart(2, '0')}`
-    monthMap.set(monthStr, { income: 0, expense: 0 })
-  }
+  if (timeframe === '1W') startDate.setDate(now.getDate() - 7)
+  else if (timeframe === '1M') startDate.setDate(now.getDate() - 30)
+  else if (timeframe === '6M') startDate.setMonth(now.getMonth() - 6)
+  else if (timeframe === '1Y') startDate.setFullYear(now.getFullYear() - 1)
+  else startDate.setFullYear(now.getFullYear() - 5) // Max
 
-  transactions.forEach((t) => {
-    const month = t.date.substring(0, 7) // "2026-01"
-    if (monthMap.has(month)) {
-      const entry = monthMap.get(month)!
-      if (t.type === 'income') entry.income += t.amount
-      else entry.expense += t.amount
+  const filtered = transactions.filter(t => new Date(t.date) >= startDate)
+
+  if (timeframe === '1W' || timeframe === '1M') {
+    // Daily aggregation
+    const dayMap = new Map<string, { income: number; expense: number }>()
+    for (let d = new Date(startDate); d <= now; d.setDate(d.getDate() + 1)) {
+      dayMap.set(d.toISOString().split('T')[0], { income: 0, expense: 0 })
     }
-  })
 
-  const months = Array.from(monthMap.entries()).sort(([a], [b]) => a.localeCompare(b))
-
-  let runningBalance = 0
-  return months.map(([month, { income, expense }], idx) => {
-    runningBalance += income - expense
-    return {
-      month: monthNames[idx],
-      income,
-      expense,
-      balance: runningBalance,
-    }
-  })
-}
-
-/**
- * Computes multi-user trends for Admin view with 12-month padding
- */
-export function computeMultiUserTrend(
-  transactions: Transaction[]
-): { month: string;[key: string]: string | number }[] {
-  const year = new Date().getFullYear()
-  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-  const allUserIds = Array.from(new Set(transactions.map(t => t.userId)))
-
-  const userMonths = new Map<string, Map<string, { income: number, expense: number }>>()
-
-  allUserIds.forEach(id => {
-    const months = new Map<string, { income: number, expense: number }>()
-    for (let i = 1; i <= 12; i++) {
-      months.set(`${year}-${String(i).padStart(2, '0')}`, { income: 0, expense: 0 })
-    }
-    userMonths.set(id, months)
-  })
-
-  transactions.forEach((t) => {
-    const month = t.date.substring(0, 7)
-    const months = userMonths.get(t.userId)
-    if (months && months.has(month)) {
-      const entry = months.get(month)!
-      if (t.type === 'income') entry.income += t.amount
-      else entry.expense += t.amount
-    }
-  })
-
-  const userBalances: Record<string, number> = {}
-  allUserIds.forEach(id => { userBalances[id] = 0 })
-
-  return monthNames.map((name, idx) => {
-    const monthKey = `${year}-${String(idx + 1).padStart(2, '0')}`
-    const result: any = { month: name }
-
-    allUserIds.forEach(id => {
-      const entry = userMonths.get(id)?.get(monthKey) || { income: 0, expense: 0 }
-      userBalances[id] += entry.income - entry.expense
-      result[id] = userBalances[id]
+    filtered.forEach(t => {
+      if (dayMap.has(t.date)) {
+        const entry = dayMap.get(t.date)!
+        if (t.type === 'income') entry.income += t.amount
+        else entry.expense += t.amount
+      }
     })
 
-    return result
-  })
+    let runningBalance = 0
+    return Array.from(dayMap.entries()).map(([date, { income, expense }]) => {
+      runningBalance += income - expense
+      return {
+        name: date.split('-')[2] + '/' + date.split('-')[1],
+        income,
+        expense,
+        balance: runningBalance
+      }
+    })
+  } else {
+    // Monthly aggregation
+    const monthMap = new Map<string, { income: number; expense: number }>()
+    for (let m = new Date(startDate); m <= now; m.setMonth(m.getMonth() + 1)) {
+      const key = `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}`
+      monthMap.set(key, { income: 0, expense: 0 })
+    }
+
+    filtered.forEach(t => {
+      const key = t.date.substring(0, 7)
+      if (monthMap.has(key)) {
+        const entry = monthMap.get(key)!
+        if (t.type === 'income') entry.income += t.amount
+        else entry.expense += t.amount
+      }
+    })
+
+    let runningBalance = 0
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    return Array.from(monthMap.entries()).map(([key, { income, expense }]) => {
+      runningBalance += income - expense
+      return {
+        name: monthNames[parseInt(key.split('-')[1]) - 1],
+        income,
+        expense,
+        balance: runningBalance
+      }
+    })
+  }
+}
+
+export function computeMultiUserTrend(
+  transactions: Transaction[],
+  timeframe: string = '1M'
+): { name: string; [key: string]: string | number }[] {
+  const now = new Date('2026-04-03')
+  const startDate = new Date(now)
+
+  if (timeframe === '1W') startDate.setDate(now.getDate() - 7)
+  else if (timeframe === '1M') startDate.setDate(now.getDate() - 30)
+  else if (timeframe === '6M') startDate.setMonth(now.getMonth() - 6)
+  else if (timeframe === '1Y') startDate.setFullYear(now.getFullYear() - 1)
+  else startDate.setFullYear(now.getFullYear() - 5)
+
+  const filtered = transactions.filter(t => new Date(t.date) >= startDate)
+  const allUserIds = Array.from(new Set(transactions.map(t => t.userId)))
+
+  if (timeframe === '1W' || timeframe === '1M') {
+    const dayMap = new Map<string, Map<string, number>>()
+    for (let d = new Date(startDate); d <= now; d.setDate(d.getDate() + 1)) {
+      dayMap.set(d.toISOString().split('T')[0], new Map())
+    }
+
+    filtered.forEach(t => {
+      const dMap = dayMap.get(t.date)
+      if (dMap) {
+        const current = dMap.get(t.userId) || 0
+        dMap.set(t.userId, current + (t.type === 'income' ? t.amount : -t.amount))
+      }
+    })
+
+    const userBalances: Record<string, number> = {}
+    allUserIds.forEach(id => { userBalances[id] = 0 })
+
+    return Array.from(dayMap.entries()).map(([date, uMap]) => {
+      const result: any = { name: date.split('-')[2] + '/' + date.split('-')[1] }
+      allUserIds.forEach(id => {
+        userBalances[id] += uMap.get(id) || 0
+        result[id] = userBalances[id]
+      })
+      return result
+    })
+  } else {
+    const monthMap = new Map<string, Map<string, number>>()
+    for (let m = new Date(startDate); m <= now; m.setMonth(m.getMonth() + 1)) {
+      const key = `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}`
+      monthMap.set(key, new Map())
+    }
+
+    filtered.forEach(t => {
+      const key = t.date.substring(0, 7)
+      const uMap = monthMap.get(key)
+      if (uMap) {
+        const current = uMap.get(t.userId) || 0
+        uMap.set(t.userId, current + (t.type === 'income' ? t.amount : -t.amount))
+      }
+    })
+
+    const userBalances: Record<string, number> = {}
+    allUserIds.forEach(id => { userBalances[id] = 0 })
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+    return Array.from(monthMap.entries()).map(([key, uMap]) => {
+      const result: any = { name: monthNames[parseInt(key.split('-')[1]) - 1] }
+      allUserIds.forEach(id => {
+        userBalances[id] += uMap.get(id) || 0
+        result[id] = userBalances[id]
+      })
+      return result
+    })
+  }
 }
 
 export function computeUserStats(transactions: Transaction[]) {
@@ -263,5 +324,5 @@ export function computeInsightTips(transactions: Transaction[]): string[] {
 }
 
 export function formatCurrency(amount: number): string {
-  return `₹${amount.toLocaleString('en-IN')}`
+  return `₹${Math.round(amount).toLocaleString('en-IN')}`
 }

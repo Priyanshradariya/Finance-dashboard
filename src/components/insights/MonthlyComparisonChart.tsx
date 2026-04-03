@@ -2,8 +2,9 @@
 
 import { useRoleStore } from '@/store/useRoleStore'
 import { useTransactionStore } from '@/store/useTransactionStore'
-import { computeMonthlyTrend } from '@/lib/computeInsights'
+import { computeTrend } from '@/lib/computeInsights'
 import Card from '@/components/common/Card'
+import TimeframeFilter, { Timeframe } from '@/components/common/TimeframeFilter'
 import {
   AreaChart,
   Area,
@@ -19,10 +20,12 @@ import { useEffect, useState } from 'react'
 export default function MonthlyComparisonChart() {
   const { role, adminUserFilter, theme } = useRoleStore()
   const { transactions: allTransactions } = useTransactionStore()
+  const [timeframe, setTimeframe] = useState<Timeframe>('1Y')
+  
   const isAdmin = role === 'admin'
   const filterUserId = isAdmin ? adminUserFilter : role
   const transactions = filterUserId === 'all' ? allTransactions : allTransactions.filter(t => t.userId === filterUserId)
-  const data = computeMonthlyTrend(transactions)
+  const data = computeTrend(transactions, timeframe)
 
   const [isMounted, setIsMounted] = useState(false)
   useEffect(() => {
@@ -50,14 +53,10 @@ export default function MonthlyComparisonChart() {
             Cashflow Seasonality
           </h3>
           <p className="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 font-bold uppercase tracking-widest opacity-60">
-            Liquid Flow Dynamics • 12-Month Fiscal Analysis
+            Liquid Flow Dynamics • {timeframe} Fiscal Analysis
           </p>
         </div>
-        <div className="hidden sm:flex items-center gap-3">
-          <div className="px-5 py-2.5 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/20 flex items-center gap-2">
-            <span className="text-[10px] font-black text-primary uppercase tracking-[0.25em] leading-none">ANALYSIS READY</span>
-          </div>
-        </div>
+        <TimeframeFilter active={timeframe} onChange={setTimeframe} />
       </div>
 
       <div className="relative w-full h-[300px] sm:h-[420px] min-w-0">
@@ -75,7 +74,7 @@ export default function MonthlyComparisonChart() {
               />
 
               <XAxis
-                dataKey="month"
+                dataKey="name"
                 stroke={textColor}
                 tick={{ fontSize: 9, fontWeight: 900, fill: textColor }}
                 axisLine={false}
