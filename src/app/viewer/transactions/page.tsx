@@ -5,6 +5,7 @@ import Topbar from '@/components/common/Topbar'
 import SearchInput from '@/components/common/SearchInput'
 import TransactionFilters from '@/components/transactions/TransactionFilters'
 import TransactionTable from '@/components/transactions/TransactionTable'
+import DownloadCSVButton from '@/components/transactions/DownloadCSVButton'
 import { useTransactions } from '@/hooks/useTransactions'
 import { useDebounceSearch } from '@/hooks/useDebounceSearch'
 import { useRoleStore } from '@/store/useRoleStore'
@@ -57,22 +58,25 @@ export default function ViewerTransactions() {
           <div className="w-full sm:w-80">
             <SearchInput value={search} onChange={setSearch} />
           </div>
-          <button
-            onClick={() => setIsFiltersVisible(!isFiltersVisible)}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 border active:scale-95 relative
-              ${isFiltersVisible 
-                ? 'bg-primary/10 border-primary text-primary' 
-                : 'bg-white dark:bg-[#12141C] border-gray-100 dark:border-gray-800 text-gray-500 hover:border-primary/30'
-              }`}
-          >
-            <Filter className={`w-3.5 h-3.5 transition-transform ${isFiltersVisible ? 'rotate-180' : ''}`} />
-            Audit Filters
-            {activeFiltersCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-white text-[8px] font-black flex items-center justify-center rounded-full shadow-lg shadow-primary/30 animate-in zoom-in">
-                {activeFiltersCount}
-              </span>
-            )}
-          </button>
+          <div className="flex flex-wrap items-stretch sm:items-center justify-stretch gap-2 w-full lg:w-auto">
+            <button
+              onClick={() => setIsFiltersVisible(!isFiltersVisible)}
+              className={`flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 border active:scale-95 relative whitespace-nowrap flex-1 sm:flex-none
+                ${isFiltersVisible 
+                  ? 'bg-primary/10 border-primary text-primary' 
+                  : 'bg-white dark:bg-[#12141C] border-gray-100 dark:border-gray-800 text-gray-500 hover:border-primary/30'
+                }`}
+            >
+              <Filter className={`w-3.5 h-3.5 transition-transform ${isFiltersVisible ? 'rotate-180' : ''}`} />
+              Audit Filters
+              {activeFiltersCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-white text-[8px] font-black flex items-center justify-center rounded-full shadow-lg shadow-primary/30 animate-in zoom-in">
+                  {activeFiltersCount}
+                </span>
+              )}
+            </button>
+            <DownloadCSVButton transactions={filtered} />
+          </div>
         </div>
 
         <TransactionFilters
