@@ -83,7 +83,7 @@ export default function TransactionTable({
   return (
     <div className="flex flex-col lg:h-[calc(100vh-220px)] lg:min-h-[550px]">
       {/* Scrollable Container - Only scrolls on LG */}
-      <div className="flex-1 lg:overflow-hidden rounded-2xl border bg-brand-card border-brand transition-colors duration-300 shadow-sm flex flex-col">
+      <div className="flex-1 overflow-hidden rounded-2xl border bg-brand-card border-brand transition-colors duration-300 shadow-sm flex flex-col">
         {/* Desktop Table View (lg+) */}
         <div className="hidden lg:block overflow-auto no-scrollbar sm:scrollbar relative flex-1">
           <table className="w-full min-w-[1000px] border-collapse">
@@ -138,7 +138,7 @@ export default function TransactionTable({
 
         {/* Sticky Pagination Controls - Inside the same card container but at bottom */}
         {totalPages > 1 && (
-          <div className="sticky bottom-0 z-20 flex items-center justify-between px-3 py-2 bg-white/95 dark:bg-[#0A0C14]/95 backdrop-blur-md border-t border-brand transition-colors">
+          <div className="sticky bottom-0 z-20 flex items-center justify-between px-3 py-2 bg-white/95 dark:bg-[#0A0C14]/95 backdrop-blur-md border-t border-brand rounded-b-2xl transition-colors">
             <p className="text-[11px] font-bold text-gray-500 uppercase tracking-widest">
               PAGE {currentPage} OF {totalPages}
             </p>

@@ -42,9 +42,8 @@ export default function SummaryCards() {
       change: '+12.5%',
       positive: true,
       icon: Wallet,
-      gradient: isDark ? 'from-amber-600/20 to-amber-900/10' : 'from-indigo-500/10 to-purple-500/10',
-      iconBg: isDark ? 'bg-amber-500/20' : 'bg-indigo-50',
-      iconColor: isDark ? 'text-amber-400' : 'text-indigo-600',
+      iconBg: isDark ? 'bg-primary/20' : 'bg-primary/10',
+      iconColor: 'text-primary',
     },
     {
       label: 'Total Income',
@@ -52,9 +51,8 @@ export default function SummaryCards() {
       change: '+8.2%',
       positive: true,
       icon: TrendingUp,
-      gradient: isDark ? 'from-teal-600/20 to-teal-900/10' : 'from-emerald-500/10 to-green-600/10',
-      iconBg: isDark ? 'bg-teal-500/20' : 'bg-emerald-50',
-      iconColor: isDark ? 'text-teal-400' : 'text-emerald-600',
+      iconBg: isDark ? 'bg-secondary/20' : 'bg-secondary/10',
+      iconColor: 'text-secondary',
     },
     {
       label: 'Total Expenses',
@@ -62,9 +60,8 @@ export default function SummaryCards() {
       change: '-3.1%',
       positive: false,
       icon: TrendingDown,
-      gradient: isDark ? 'from-red-600/20 to-red-900/10' : 'from-rose-500/10 to-red-600/10',
-      iconBg: isDark ? 'bg-red-500/20' : 'bg-rose-50',
-      iconColor: isDark ? 'text-red-400' : 'text-rose-600',
+      iconBg: isDark ? 'bg-tertiary/20' : 'bg-tertiary/10',
+      iconColor: 'text-tertiary',
     },
     {
       label: 'Savings Rate',
@@ -72,9 +69,8 @@ export default function SummaryCards() {
       change: '+2.3%',
       positive: true,
       icon: PiggyBank,
-      gradient: isDark ? 'from-cyan-600/20 to-cyan-900/10' : 'from-cyan-500/10 to-blue-600/10',
-      iconBg: isDark ? 'bg-cyan-500/20' : 'bg-cyan-50',
-      iconColor: isDark ? 'text-cyan-400' : 'text-cyan-600',
+      iconBg: isDark ? 'bg-blue-500/20' : 'bg-blue-50',
+      iconColor: 'text-blue-500',
     },
   ]
 
@@ -85,13 +81,8 @@ export default function SummaryCards() {
         return (
           <div
             key={card.label}
-            className="relative overflow-hidden rounded-3xl p-6 transition-all duration-300 group cursor-default bg-brand-card border border-brand hover:shadow-lg dark:hover:border-primary/50"
+            className="relative overflow-hidden rounded-3xl p-6 transition-all duration-300 group cursor-default bg-brand-card border border-brand hover:shadow-lg hover:border-primary/50"
           >
-            {/* Gradient overlay */}
-            <div
-              className={`absolute inset-0 bg-gradient-to-br ${card.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
-            />
-
             <div className="relative z-10">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-brand-muted">

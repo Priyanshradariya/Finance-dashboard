@@ -29,14 +29,14 @@ export default function Toast({
   }, [duration, onClose])
 
   const colors = {
-    success: 'from-emerald-500 to-green-600',
-    error: 'from-red-500 to-rose-600',
-    info: 'from-blue-500 to-indigo-600',
+    success: 'bg-emerald-600',
+    error: 'bg-rose-600',
+    info: 'bg-blue-600',
   }
 
   return (
     <div
-      className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3 rounded-xl text-white text-sm font-medium shadow-2xl bg-gradient-to-r ${
+      className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3 rounded-xl text-white text-sm font-medium shadow-2xl ${
         colors[type]
       } transition-all duration-300 ${
         isVisible

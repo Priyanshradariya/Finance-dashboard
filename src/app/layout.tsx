@@ -10,7 +10,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Zorvyn Finance -Smart Dashboard',
+  title: 'FinTrack - Smart Finance Dashboard',
   description:
     'A role-based Finance Dashboard built with Next.js 15, Zustand, and TanStack Query. Track income, expenses, and get real-time spending insights.',
 }

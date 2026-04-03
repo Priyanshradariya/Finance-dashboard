@@ -77,7 +77,7 @@ export default function AddEditModal({
     onClose()
   }
 
-  const inputClass = "w-full px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 outline-none bg-white dark:bg-[#12141C] border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-100 hover:border-blue-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/10 shadow-sm"
+  const inputClass = "w-full px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 outline-none bg-white dark:bg-[#12141C] border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-100 hover:border-primary/50 focus:border-primary focus:ring-1 focus:ring-primary/10 shadow-sm"
   const labelClass = 'block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300'
   const errorClass = 'text-[11px] text-red-500 mt-1 font-medium'
 
@@ -94,7 +94,7 @@ export default function AddEditModal({
   const categoryOptions = CATEGORIES.map(cat => ({ label: cat, value: cat }))
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       {/* Backdrop - slightly more transparent/lighter than before */}
       <div
         className="absolute inset-0 bg-gray-500/20 backdrop-blur-md animate-in fade-in duration-300"
@@ -102,10 +102,10 @@ export default function AddEditModal({
       />
 
       {/* Modal Container - Soft Blue-Gray/White Theme */}
-      <div className="relative w-full max-w-lg rounded-2xl p-8 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] animate-in zoom-in-95 duration-300 bg-white dark:bg-[#0F111A] border border-gray-200 dark:border-gray-800 transition-colors">
+      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-8 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] animate-in zoom-in-95 duration-300 bg-white dark:bg-[#0F111A] border border-gray-200 dark:border-gray-800 transition-colors no-scrollbar">
         
         {/* Header - Simple and clean */}
-        <div className="flex items-start justify-between mb-8">
+        <div className="flex items-start justify-between mb-6 sm:mb-8">
           <div>
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">
               {editData ? 'Edit Transaction' : 'Create New Transaction'}
@@ -137,7 +137,7 @@ export default function AddEditModal({
                   />
                 )}
               />
-              {errors.userId && <p className={errorClass}>{errors.userId.message}</p>}
+                {errors.userId && <p className={errorClass}>{errors.userId.message}</p>}
             </div>
           )}
 
@@ -151,7 +151,7 @@ export default function AddEditModal({
             {errors.description && <p className={errorClass}>{errors.description.message}</p>}
           </div>
 
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
             <div>
               <label className={labelClass}>Entry Type</label>
               <Controller
@@ -186,7 +186,7 @@ export default function AddEditModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
             <div>
               <label className={labelClass}>Amount (₹)</label>
               <input
@@ -215,7 +215,7 @@ export default function AddEditModal({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2.5 rounded-xl text-sm font-semibold bg-[#8F949F] text-white hover:bg-[#7F848F] shadow-sm disabled:opacity-50 transition-all active:scale-95"
+              className="px-6 py-2.5 rounded-xl text-sm font-semibold bg-primary text-white shadow-lg shadow-primary/20 hover:shadow-primary/30 disabled:opacity-50 transition-all active:scale-95"
             >
               {isSubmitting ? 'Processing...' : editData ? 'Update Record' : 'Create Record'}
             </button>

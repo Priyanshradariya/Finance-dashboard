@@ -8,6 +8,7 @@
   --color-brand-bg: var(--brand-bg);
   --color-brand-card: var(--brand-card);
   --color-brand-border: var(--brand-border);
+  --color-accent: var(--brand-accent);
 }
 
 /* Define variants outside the theme block */
@@ -16,11 +17,13 @@
 @layer base {
   :root {
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    
+
     /* Atelier (Light) implementation */
-    --brand-primary: #6366F1;
-    --brand-secondary: #10B981; 
+    --brand-primary: #1E3A8A;
+    /* Unified Indigo-500 */
+    --brand-secondary: #10B981;
     --brand-tertiary: #F43F5E;
+    --brand-accent: #0EA5E9; /* Sky Blue */
     --brand-bg: #F5F7FA;
     --brand-card: #FFFFFF;
     --brand-text-main: #0F172A;
@@ -30,17 +33,21 @@
 
   .dark {
     /* The Vault (Dark) implementation */
-    --brand-primary: #F59E0B;
+    --brand-primary: #3B82F6; 
+    /* Blue-500 for Dark mode contrast */
     --brand-secondary: #14B8A6;
     --brand-tertiary: #EF4444;
+    --brand-accent: #38BDF8; /* Light Sky Blue */
     --brand-bg: #0A0C14;
-    --brand-card: #151921; /* Match "The Vault" card grey-black */
+    --brand-card: #151921;
+    /* Match "The Vault" card grey-black */
     --brand-text-main: #F9FAFB;
     --brand-text-muted: #94A3B8;
     --brand-border: #1E293B;
   }
 
-  html, body {
+  html,
+  body {
     margin: 0;
     padding: 0;
     height: 100%;
@@ -90,6 +97,7 @@
       opacity: 0;
       transform: scale(0.98) translateY(4px);
     }
+
     to {
       opacity: 1;
       transform: scale(1) translateY(0);
@@ -101,12 +109,17 @@
   }
 
   @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
   }
-  
+
   .glass-card {
     @apply backdrop-blur-xl border-white/10;
-    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+    background: rgba(255, 255, 255, 0.04);
   }
 }

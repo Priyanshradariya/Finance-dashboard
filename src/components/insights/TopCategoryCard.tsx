@@ -19,8 +19,8 @@ export default function TopCategoryCard() {
   return (
     <Card hover>
       <div className="flex items-start gap-4">
-        <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 dark:from-indigo-500/20 dark:to-purple-500/20">
-          <Crown className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+        <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 bg-primary/10 dark:bg-primary/20">
+          <Crown className="w-6 h-6 text-primary" />
         </div>
         <div className="flex-1">
           <p className="text-xs font-medium uppercase tracking-wider mb-1 text-gray-500 dark:text-gray-400">

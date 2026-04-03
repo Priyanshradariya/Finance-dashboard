@@ -60,8 +60,8 @@ export default function BalanceTrendChart() {
             {isMultiUser ? 'Comparative multi-user audit' : 'Net liquidation accumulation per cycle'}
           </p>
         </div>
-        <div className="hidden sm:flex bg-gray-100 dark:bg-gray-800/50 p-1.5 rounded-xl border border-brand transition-colors">
-          <span className="px-3 py-1 text-[10px] font-black rounded-lg bg-white dark:bg-gray-700 shadow-sm dark:shadow-none text-gray-900 dark:text-gray-100 uppercase tracking-widest leading-none">ANNUAL VIEW</span>
+        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/20 transition-all duration-300">
+          <span className="text-[10px] font-black text-primary uppercase tracking-[0.2em] leading-none">ANNUAL VIEW</span>
         </div>
       </div>
 
@@ -69,21 +69,6 @@ export default function BalanceTrendChart() {
         {isMounted ? (
           <ResponsiveContainer width="100%" height="99.9%">
             <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-              <defs>
-                {isMultiUser ? (
-                  userIds.map((uid, i) => (
-                    <linearGradient key={`grad-${uid}`} id={`grad-${uid}`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={palette[i % palette.length].stroke} stopOpacity={0.2} />
-                      <stop offset="100%" stopColor={palette[i % palette.length].stroke} stopOpacity={0} />
-                    </linearGradient>
-                  ))
-                ) : (
-                  <linearGradient id="balanceGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={isDark ? '#F59E0B' : '#6366F1'} stopOpacity={0.2} />
-                    <stop offset="100%" stopColor={isDark ? '#F59E0B' : '#6366F1'} stopOpacity={0} />
-                  </linearGradient>
-                )}
-              </defs>
               <CartesianGrid strokeDasharray="4 4" stroke={gridColor} vertical={false} strokeOpacity={0.5} />
               <XAxis
                 dataKey="month"
@@ -129,7 +114,8 @@ export default function BalanceTrendChart() {
                     dataKey={uid}
                     stroke={palette[i % palette.length].stroke}
                     strokeWidth={4}
-                    fill={`url(#grad-${uid})`}
+                    fill={palette[i % palette.length].fill}
+                    fillOpacity={0.1}
                     dot={false}
                     activeDot={{ r: 6, strokeWidth: 3, stroke: isDark ? '#12141C' : '#fff' }}
                     animationDuration={2000}
@@ -140,9 +126,10 @@ export default function BalanceTrendChart() {
                   name="Net Balance"
                   type="monotone"
                   dataKey="balance"
-                  stroke={isDark ? '#F59E0B' : '#6366F1'}
+                  stroke="#6366F1"
                   strokeWidth={4}
-                  fill="url(#balanceGradient)"
+                  fill="#6366F1"
+                  fillOpacity={0.1}
                   dot={false}
                   activeDot={{ r: 6, strokeWidth: 3, stroke: isDark ? '#12141C' : '#fff' }}
                   animationDuration={2000}

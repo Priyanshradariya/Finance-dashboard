@@ -17,8 +17,8 @@ export default function InsightTipCard() {
   return (
     <Card>
       <div className="flex items-center gap-2 mb-4">
-        <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-gradient-to-br from-indigo-500/10 to-purple-500/10 dark:from-indigo-500/20 dark:to-purple-500/20">
-          <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+        <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-primary/10 dark:bg-primary/20">
+          <Sparkles className="w-4 h-4 text-primary" />
         </div>
         <h3 className="text-base font-semibold text-gray-900 dark:text-white">
           Smart Insights

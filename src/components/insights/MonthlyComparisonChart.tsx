@@ -32,10 +32,10 @@ export default function MonthlyComparisonChart() {
   const isDark = theme === 'dark'
   const gridColor = isDark ? '#1E293B' : '#E2E8F0'
   const textColor = isDark ? '#94A3B8' : '#64748B'
-  
+
   const incomeColors = {
-    stroke: isDark ? '#F59E0B' : '#6366F1',
-    fill: isDark ? '#F59E0B' : '#6366F1',
+    stroke: '#6366F1', // Unified Indigo
+    fill: '#6366F1',
   }
   const expenseColors = {
     stroke: isDark ? '#334155' : '#94A3B8',
@@ -47,16 +47,15 @@ export default function MonthlyComparisonChart() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 sm:mb-12 px-2 gap-4 flex-shrink-0">
         <div>
           <h3 className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white transition-colors uppercase tracking-tight leading-none mb-2">
-             Cashflow Seasonality
+            Cashflow Seasonality
           </h3>
           <p className="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 font-bold uppercase tracking-widest opacity-60">
-             Liquid Flow Dynamics • 12-Month Fiscal Analysis
+            Liquid Flow Dynamics • 12-Month Fiscal Analysis
           </p>
         </div>
         <div className="hidden sm:flex items-center gap-3">
           <div className="px-5 py-2.5 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/20 flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shadow-[0_0_12px_rgba(var(--brand-primary),0.6)]" />
-              <span className="text-[10px] font-black text-primary uppercase tracking-[0.25em] leading-none">ANALYSIS READY</span>
+            <span className="text-[10px] font-black text-primary uppercase tracking-[0.25em] leading-none">ANALYSIS READY</span>
           </div>
         </div>
       </div>
@@ -64,28 +63,17 @@ export default function MonthlyComparisonChart() {
       <div className="relative w-full h-[300px] sm:h-[420px] min-w-0">
         {isMounted ? (
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart 
+            <AreaChart
               data={data}
               margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
             >
-              <defs>
-                <linearGradient id="incomeGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor={incomeColors.fill} stopOpacity={0.3} />
-                  <stop offset="95%" stopColor={incomeColors.fill} stopOpacity={0} />
-                </linearGradient>
-                <linearGradient id="expenseGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor={expenseColors.fill} stopOpacity={0.15} />
-                  <stop offset="95%" stopColor={expenseColors.fill} stopOpacity={0} />
-                </linearGradient>
-              </defs>
-              
-              <CartesianGrid 
-                strokeDasharray="10 10" 
-                stroke={gridColor} 
-                vertical={false} 
+              <CartesianGrid
+                strokeDasharray="10 10"
+                stroke={gridColor}
+                vertical={false}
                 strokeOpacity={0.4}
               />
-              
+
               <XAxis
                 dataKey="month"
                 stroke={textColor}
@@ -94,7 +82,7 @@ export default function MonthlyComparisonChart() {
                 tickLine={false}
                 interval={isMounted && window.innerWidth < 640 ? 1 : 0}
               />
-              
+
               <YAxis
                 stroke={textColor}
                 tick={{ fontSize: 9, fontWeight: 800, fill: textColor }}
@@ -103,7 +91,7 @@ export default function MonthlyComparisonChart() {
                 tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`}
                 width={40}
               />
-              
+
               <Tooltip
                 cursor={{ stroke: gridColor, strokeWidth: 2, strokeDasharray: '6 6' }}
                 content={({ active, payload, label }) => {
@@ -111,8 +99,8 @@ export default function MonthlyComparisonChart() {
                     return (
                       <div className="bg-white dark:bg-[#08090F] border border-gray-100 dark:border-gray-800 p-4 sm:p-6 rounded-2xl sm:rounded-[28px] shadow-xl backdrop-blur-2xl">
                         <div className="flex items-center gap-3 mb-3 sm:mb-5 pb-2 sm:pb-4 border-b border-gray-100 dark:border-gray-800/50">
-                           <div className="w-2.5 h-2.5 rounded-full bg-primary" />
-                           <p className="text-[10px] sm:text-[12px] font-black text-brand-muted uppercase tracking-[0.2em]">{label} AUDIT</p>
+                          <div className="w-2.5 h-2.5 rounded-full bg-primary" />
+                          <p className="text-[10px] sm:text-[12px] font-black text-brand-muted uppercase tracking-[0.2em]">{label} AUDIT</p>
                         </div>
                         <div className="space-y-3 sm:space-y-5">
                           {payload.map((p: any) => (
@@ -131,19 +119,19 @@ export default function MonthlyComparisonChart() {
                   return null
                 }}
               />
-              
+
               <Legend
                 verticalAlign="top"
                 align="center"
                 iconType="circle"
                 iconSize={8}
-                wrapperStyle={{ 
-                  paddingBottom: 20, 
-                  fontSize: 9, 
-                  fontWeight: 900, 
-                  textTransform: 'uppercase', 
+                wrapperStyle={{
+                  paddingBottom: 20,
+                  fontSize: 9,
+                  fontWeight: 900,
+                  textTransform: 'uppercase',
                   letterSpacing: '0.15em',
-                  color: textColor 
+                  color: textColor
                 }}
               />
 
@@ -153,20 +141,22 @@ export default function MonthlyComparisonChart() {
                 name="Inward Flow"
                 stroke={incomeColors.stroke}
                 strokeWidth={4}
-                fill="url(#incomeGrad)"
+                fill={incomeColors.fill}
+                fillOpacity={0.1}
                 dot={{ r: 3, strokeWidth: 2, fill: isDark ? '#0A0C14' : '#fff' }}
                 activeDot={{ r: 6, strokeWidth: 0 }}
                 animationDuration={2500}
                 animationEasing="ease-in-out"
               />
-              
+
               <Area
                 type="monotone"
                 dataKey="expense"
                 name="Outward Flow"
                 stroke={expenseColors.stroke}
                 strokeWidth={4}
-                fill="url(#expenseGrad)"
+                fill={expenseColors.fill}
+                fillOpacity={0.05}
                 dot={{ r: 3, strokeWidth: 2, fill: isDark ? '#0A0C14' : '#fff' }}
                 activeDot={{ r: 6, strokeWidth: 0 }}
                 animationDuration={2500}
@@ -176,7 +166,7 @@ export default function MonthlyComparisonChart() {
           </ResponsiveContainer>
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-             <div className="w-14 h-14 rounded-full border-4 border-primary border-t-transparent animate-spin opacity-20" />
+            <div className="w-14 h-14 rounded-full border-4 border-primary border-t-transparent animate-spin opacity-20" />
           </div>
         )}
       </div>

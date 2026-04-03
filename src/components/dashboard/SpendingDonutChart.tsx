@@ -22,10 +22,9 @@ export default function SpendingDonutChart() {
   const totalBalance = computeBalance(transactions)
   
   const isDark = theme === 'dark'
+  const primaryHex = isDark ? '#3B82F6' : '#1E3A8A'
 
-  const palette = isDark 
-    ? ['#F59E0B', '#14B8A6', '#EF4444', '#3B82F6', '#8B5CF6', '#EC4899'] 
-    : ['#6366F1', '#10B981', '#F43F5E', '#3B82F6', '#8B5CF6', '#EC4899']
+  const palette = [primaryHex, '#10B981', '#F43F5E', '#3B82F6', '#8B5CF6', '#EC4899']
 
   return (
     <Card className="flex flex-col h-full">

@@ -36,18 +36,12 @@ export default function IncomeExpenseGauge() {
       {/* Visual gauge bar */}
       <div className="w-full h-4 rounded-full overflow-hidden flex mb-6 bg-brand-bg transition-colors">
         <div
-          className="h-full bg-gradient-to-r transition-all duration-700 shadow-sm"
-          style={{ 
-            width: `${incomeRatio}%`,
-            background: isDark ? 'linear-gradient(90deg, #0F766E, #14B8A6)' : 'linear-gradient(90deg, #10B981, #34D399)'
-          }}
+          className="h-full bg-secondary transition-all duration-700 shadow-sm"
+          style={{ width: `${incomeRatio}%` }}
         />
         <div
-          className="h-full bg-gradient-to-r transition-all duration-700 shadow-sm"
-          style={{ 
-            width: `${expenseRatio}%`,
-            background: isDark ? 'linear-gradient(90deg, #EF4444, #991B1B)' : 'linear-gradient(90deg, #F43F5E, #E11D48)'
-          }}
+          className="h-full bg-tertiary transition-all duration-700 shadow-sm"
+          style={{ width: `${expenseRatio}%` }}
         />
       </div>
 

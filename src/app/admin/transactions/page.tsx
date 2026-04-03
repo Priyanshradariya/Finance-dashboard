@@ -28,7 +28,7 @@ export default function AdminTransactions() {
   const [isFiltersVisible, setIsFiltersVisible] = useState(false)
   const [editData, setEditData] = useState<Transaction | null>(null)
   const [deleteId, setDeleteId] = useState<string | null>(null)
-  
+
   const [toast, setToast] = useState<{
     message: string
     type: 'success' | 'error'
@@ -81,8 +81,8 @@ export default function AdminTransactions() {
   }
 
   const openDelete = (id: string) => {
-     setDeleteId(id)
-     setShowDeleteModal(true)
+    setDeleteId(id)
+    setShowDeleteModal(true)
   }
 
   const openEdit = (t: Transaction) => {
@@ -100,34 +100,34 @@ export default function AdminTransactions() {
             <SearchInput value={search} onChange={setSearch} />
           </div>
           <div className="flex items-center gap-3">
-             <button
-                onClick={() => setIsFiltersVisible(!isFiltersVisible)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 border active:scale-95 relative
-                  ${isFiltersVisible 
-                    ? 'bg-primary/10 border-primary text-primary' 
-                    : 'bg-white dark:bg-[#12141C] border-gray-100 dark:border-gray-800 text-gray-500 hover:border-primary/30'
-                  }`}
-              >
-                <Filter className={`w-3.5 h-3.5 transition-transform ${isFiltersVisible ? 'rotate-180' : ''}`} />
-                Audit Filters
-                {activeFiltersCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-white text-[8px] font-black flex items-center justify-center rounded-full shadow-lg shadow-primary/30 animate-in zoom-in">
-                    {activeFiltersCount}
-                  </span>
-                )}
-              </button>
+            <button
+              onClick={() => setIsFiltersVisible(!isFiltersVisible)}
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 border active:scale-95 relative
+                  ${isFiltersVisible
+                  ? 'bg-primary/10 border-primary text-primary'
+                  : 'bg-white dark:bg-[#12141C] border-gray-100 dark:border-gray-800 text-gray-500 hover:border-primary/30'
+                }`}
+            >
+              <Filter className={`w-3.5 h-3.5 transition-transform ${isFiltersVisible ? 'rotate-180' : ''}`} />
+              Audit Filters
+              {activeFiltersCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-white text-[8px] font-black flex items-center justify-center rounded-full shadow-lg shadow-primary/30 animate-in zoom-in">
+                  {activeFiltersCount}
+                </span>
+              )}
+            </button>
 
-              <button
-                id="add-transaction-btn"
-                onClick={() => {
-                  setEditData(null)
-                  setShowModal(true)
-                }}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-amber-500 to-orange-600 text-white hover:shadow-lg hover:shadow-amber-500/25 transition-all duration-300 active:scale-95"
-              >
-                <Plus className="w-4 h-4" />
-                Add Record
-              </button>
+            <button
+              id="add-transaction-btn"
+              onClick={() => {
+                setEditData(null)
+                setShowModal(true)
+              }}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-primary text-white hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 active:scale-95"
+            >
+              <Plus className="w-4 h-4" />
+              Add Record
+            </button>
           </div>
         </div>
 
@@ -162,7 +162,7 @@ export default function AdminTransactions() {
         editData={editData}
       />
 
-      <DeleteConfirmModal 
+      <DeleteConfirmModal
         isOpen={showDeleteModal}
         onClose={() => {
           setShowDeleteModal(false)

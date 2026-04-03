@@ -16,7 +16,7 @@ export default function LoginPage() {
     setError('')
 
     const val = username.trim()
-    
+
     if (val === 'ADMIN' || val === 'admin') {
       login('admin')
       router.push('/admin/dashboard')
@@ -35,14 +35,14 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center p-6">
       <div className="w-full max-w-sm bg-brand-card border border-brand rounded-3xl p-8 shadow-xl shadow-gray-200/50 dark:shadow-none transition-all duration-300">
         <div className="flex justify-center mb-8">
-          <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-primary to-purple-600 shadow-lg shadow-primary/25 transition-all">
+          <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-primary shadow-lg shadow-primary/25 transition-all">
             <Zap className="w-6 h-6 text-white" />
           </div>
         </div>
-        
+
         <div className="text-center mb-10">
           <h1 className="text-2xl font-bold tracking-tight text-brand-main mb-2">
-            Welcome to Zorvyn
+            Welcome to FinTrack
           </h1>
           <p className="text-sm text-brand-muted">
             Sign in with your workspace credentials
