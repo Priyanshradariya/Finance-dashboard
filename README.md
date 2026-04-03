@@ -32,6 +32,8 @@ A high-end, intricately designed, and role-based Finance Dashboard built with ne
 ### Dynamic Role Management
 * Effortless role switching between 'Admin' and 'Viewer' identities.
 * Dedicated environment routing granting Admins full control to manipulate entries across all users, while Viewers remain confined to personal data oversight.
+* Admin users feature a specialized 'All Users' dropdown in the top bar, allowing for instant audit of data across the entire platform or isolation of specific individual user records.
+* Note: Viewers can only interact with their own designated data. To view data from a different perspective (e.g., switching between user1 and user2), the user must logout and re-authenticate with the desired profile.
 
 ### Data Interactivity & Advanced Filtering
 * Collapsible, responsive filter panels encompassing a robust "Clear All" mechanic.

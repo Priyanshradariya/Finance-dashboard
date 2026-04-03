@@ -92,7 +92,7 @@ export default function SpendingDonutChart() {
         </div>
 
         {/* Current Balance text in center - High-End Financial Overlay Style */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center z-10 pointer-events-none">
+        <div className="absolute inset-0 flex flex-col items-center justify-center z-5 pointer-events-none">
           <div
             ref={circleRef}
             onMouseMove={handleMouseMove}
@@ -119,7 +119,7 @@ export default function SpendingDonutChart() {
           </div>
         </div>
 
-        <div className="w-full h-full relative z-0">
+        <div className="w-full h-full relative z-10">
           <ResponsiveContainer width="100%" height="100%">
             <RadialBarChart
               cx="50%"
@@ -143,6 +143,9 @@ export default function SpendingDonutChart() {
               />
               <Tooltip
                 cursor={{ stroke: 'rgba(255, 255, 255, 0.1)', strokeWidth: 2 }}
+                offset={40}
+                allowEscapeViewBox={{ x: true, y: true }}
+                wrapperStyle={{ zIndex: 100 }}
                 contentStyle={{
                   backgroundColor: isDark ? 'rgba(8, 10, 18, 0.95)' : 'rgba(255, 255, 255, 0.95)',
                   border: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(0, 0, 0, 0.05)',
@@ -150,9 +153,15 @@ export default function SpendingDonutChart() {
                   color: isDark ? '#F9FAFB' : '#111827',
                   padding: '16px 20px',
                   boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
-                  backdropFilter: 'blur(12px)'
+                  backdropFilter: 'blur(12px)',
                 }}
-                itemStyle={{ fontSize: '14px', fontWeight: '900', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                itemStyle={{ 
+                  fontSize: '14px', 
+                  fontWeight: '900', 
+                  textTransform: 'uppercase', 
+                  letterSpacing: '0.05em',
+                  color: isDark ? '#F9FAFB' : '#111827'
+                }}
                 labelStyle={{ display: 'none' }}
                 formatter={(value: any, name: any) => [formatCurrency(value as number), name]}
               />
